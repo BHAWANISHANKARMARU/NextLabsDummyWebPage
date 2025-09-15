@@ -1,5 +1,5 @@
 import styles from './ClientBox.module.css';
-
+import Image from 'next/image';
 const clients = [
     {
       name: "Goibibo",
@@ -49,12 +49,19 @@ const extendedClients = [...clients, ...clients];
 export default function ClientBox() {
   return (
     <div className={styles.clientBoxContainer}>
-      <h2 className={styles.title}>Trusted by the world's best companies</h2>
+      <h2 className={styles.title}>Trusted by the world&apos;s best companies</h2>
+
       <div className={styles.scroller}>
         <div className={styles.scrollerInner}>
           {extendedClients.map((client, index) => (
             <div className={styles.logoContainer} key={index}>
-              <img src={client.logo} alt={client.name} className={styles.logo} />
+              <Image
+                src={client.logo}
+                alt={client.name}
+                width={150}
+                height={150}
+                className={styles.logo}
+              />              
             </div>
           ))}
         </div>
