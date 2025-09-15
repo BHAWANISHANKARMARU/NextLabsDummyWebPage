@@ -55,7 +55,7 @@ export default function Footer() {
           <div className="col-lg-4 text-center text-lg-start mb-4 mb-lg-0">
             <h3 className="fw-bold text-uppercase mb-3">NextLabs.io</h3>
             <p className={theme === 'light' ? 'text-muted' : 'text-light'}>
-              Data-driven solutions to skyrocket your app's success.
+              Data-driven solutions to skyrocket your app&apos; success.
             </p>
           </div>
 
