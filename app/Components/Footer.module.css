@@ -1,0 +1,125 @@
+/* Main container for the footer */
+.footerContainer {
+  padding-top: 2rem;
+  margin-top: 50px;
+  background: radial-gradient(ellipse at 50% 50%, rgba(29, 0, 97, 0.10) 0%, rgb(10, 10, 10) 70%);
+  box-shadow: 0 -4px 12px rgb(0, 0, 0), 0 -2px 4px rgba(0, 0, 0, 0.05);
+
+}
+
+
+/* Grid layout for the columns */
+.gridContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  padding-bottom: 4rem;
+}
+
+.footerColumn {
+  /* General column styling */
+}
+
+.logo {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 1rem;
+}
+
+.aboutText {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.columnTitle {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 1.5rem;
+}
+
+.linkList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.linkList a {
+  color: #a0aec0;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.linkList a:hover {
+  color: #ffffff;
+}
+
+.socialIcons {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.socialIcons a {
+  color: #a0aec0;
+  font-size: 1.5rem;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.socialIcons a:hover {
+  color: #ffffff;
+  transform: scale(1.1);
+}
+
+/* Bottom bar for copyright */
+.bottomBar {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1.5rem 0;
+  text-align: center;
+}
+
+.bottomBar p {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+
+
+/* --- Light Theme Overrides --- */
+:global(html[data-bs-theme='light']) .footerContainer {
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.100), 0 -2px 4px rgba(0, 0, 0, 0.089);
+    background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.8) 0%, rgb(250, 250, 250) 70%);
+
+}
+
+:global(html[data-bs-theme='light']) .logo,
+:global(html[data-bs-theme='light']) .columnTitle {
+  background: linear-gradient(135deg, #000000, #1a0033);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+}
+
+:global(html[data-bs-theme='light']) .aboutText,
+:global(html[data-bs-theme='light']) .linkList a,
+:global(html[data-bs-theme='light']) .socialIcons a,
+:global(html[data-bs-theme='light']) .bottomBar p {
+  color: #495057; /* Dark gray for readability */
+}
+
+:global(html[data-bs-theme='light']) .linkList a:hover,
+:global(html[data-bs-theme='light']) .socialIcons a:hover {
+  background: linear-gradient(135deg, #000000, #1a0033);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+}
+
+:global(html[data-bs-theme='light']) .bottomBar {
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}

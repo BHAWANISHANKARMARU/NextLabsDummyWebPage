@@ -1,0 +1,109 @@
+/* Main Container */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6rem 2rem;
+  border-radius: 1.5rem; /* 24px */
+  overflow: hidden;
+  gap: 1.2rem;
+}
+
+.iconWrapper {
+  background-color: rgba(59, 130, 246, 0.1);
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  box-shadow: 0 0 25px rgba(59, 130, 246, 0.4);
+  margin-bottom: 2rem;
+}
+
+.title {
+  font-size: 2.75rem; /* 44px */
+  font-weight: 800;
+  color: #f9fafb;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+  max-width: 750px;
+}
+
+.gradientText {
+  background: linear-gradient(90deg, #60a5fa, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  font-size: 1.125rem; /* 18px */
+  color: #d1d5db; /* Lighter gray */
+  margin-bottom: 2.5rem; /* More space */
+  max-width: 600px;
+}
+
+.button {
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  border: none;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  color: white !important;
+  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+}
+
+.button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.7);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .title {
+    font-size: 2rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+}
+
+/* --- Light Theme Overrides --- */
+:global(html[data-bs-theme='light']) .title {
+  background: linear-gradient(135deg, #000000, #1a0033);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+}
+
+:global(html[data-bs-theme='light']) .subtitle {
+  color: #495057; /* Dark gray for readability */
+}
+
+/* For the button, we need to override its background and then style the text */
+:global(html[data-bs-theme='light']) .button {
+  background: #e0e0e0; /* A light background for the button */
+  border: 1px solid #ccc;
+  box-shadow: none;
+  /* Apply gradient to the button's text directly */
+  background-image: linear-gradient(135deg, #000000, #1a0033); /* Use background-image for text */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+}
+
+:global(html[data-bs-theme='light']) .button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}

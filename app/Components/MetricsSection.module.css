@@ -1,0 +1,96 @@
+.section {
+  color: #fff;
+  padding: 6rem 2rem;
+  text-align: center;
+}
+
+.sectionTitle {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.sectionDescription {
+  font-size: 1.1rem;
+  color: #9ca3af; /* gray */
+  margin-bottom: 4rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 4rem auto 0;
+}
+
+.metricCard {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  padding: 2rem;
+  text-align: left;
+  transition: all 0.3s ease;
+}
+
+.metricCard:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.metricValue {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #a855f7; /* purple */
+}
+
+.metricTitle {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-top: 0.5rem;
+  color: #fff;
+}
+
+.metricDesc {
+  font-size: 0.9rem;
+  color: #9ca3af; /* gray */
+  margin-top: 1rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 992px) {
+  .metricsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .metricsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Light Theme Overrides --- */
+:global(html[data-bs-theme='light']) .sectionTitle {
+  color: #212529;
+}
+:global(html[data-bs-theme='light']) .sectionDescription {
+  color: #6c757d;
+}
+:global(html[data-bs-theme='light']) .metricCard {
+  background: #fff;
+  border-color: #e0e0e0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+:global(html[data-bs-theme='light']) .metricValue {
+  color: #0d6efd;
+}
+:global(html[data-bs-theme='light']) .metricTitle {
+  color: #212529;
+}
+:global(html[data-bs-theme='light']) .metricDesc {
+  color: #6c757d;
+}

@@ -1,0 +1,117 @@
+.clientBoxContainer {
+  padding: 6rem 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.title {
+  font-family: var(--font-geist-sans);
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: #f9fafb;
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 1;
+}
+
+.scroller {
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, white 20%, white 80%, transparent);
+  mask-image: linear-gradient(to right, transparent, white 20%, white 80%, transparent);
+  position: relative;
+  z-index: 1;
+}
+
+.scrollerInner {
+  display: flex;
+  gap: 2rem;
+  width: max-content;
+  animation: scroll 40s linear infinite;
+}
+
+.scroller:hover .scrollerInner {
+  animation-play-state: paused;
+}
+
+@keyframes scroll {
+  to {
+    transform: translateX(calc(-50% - 1rem));
+  }
+}
+
+.logoContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 80px;
+  width: 160px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  padding: 1rem;
+}
+
+.logoContainer:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.logo {
+  max-height: 100px;
+  max-width: 100%;
+  filter: brightness(0) invert(1);
+  opacity: 0.8;
+  transition: all 0.3s ease;
+}
+
+.logoContainer:hover .logo {
+  opacity: 1;
+}
+
+.logoPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+}
+
+.logoPlaceholder span {
+  font-family: var(--font-geist-sans);
+  color: #d1d5db;
+  font-weight: 600;
+}
+
+/* --- Light Theme Overrides --- */
+
+:global(html[data-bs-theme='light']) .title {
+  background: linear-gradient(135deg, #000000, #1a0033);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+}
+
+:global(html[data-bs-theme='light']) .scroller {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
+}
+
+:global(html[data-bs-theme='light']) .logoContainer {
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+}
+
+:global(html[data-bs-theme='light']) .logoContainer:hover {
+  background-color: #e9ecef;
+  border-color: #ced4da;
+}
+
+:global(html[data-bs-theme='light']) .logo {
+  filter: none;
+  opacity: 0.8;
+}

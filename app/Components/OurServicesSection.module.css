@@ -1,0 +1,108 @@
+@keyframes rotateGlow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.sectionContainer {
+  background-color: transparent;
+  padding: 5rem 0;
+}
+
+.sectionTitle {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.serviceListContainer {
+  position: relative;
+}
+
+.serviceItem {
+  padding: 1.5rem;
+  cursor: pointer;
+  position: relative;
+  border-radius: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.activeServicePill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(var(--bs-primary-rgb), 0.1);
+  border-radius: 0.75rem;
+  z-index: -1;
+}
+
+.animatedBorderContainer {
+  position: relative;
+  border-radius: 1rem;
+  padding: 2px; /* Border thickness */
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.animatedBorderContainer::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    transparent,
+    rgba(var(--bs-primary-rgb), 0.7),
+    transparent 25%
+  );
+  animation: rotateGlow 4s linear infinite;
+}
+
+.contentPanel {
+  position: relative;
+  background: linear-gradient(135deg, #0a0f1f, #0f172a, #1e293b);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);  
+  border-radius: calc(1rem - 2px); /* Adjust for the container's padding */
+  padding: 3rem;
+  z-index: 1; /* Sit on top of the ::before element */
+}
+
+.clickTracker {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background-color: var(--bs-primary);
+  border-radius: 2px;
+  transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  will-change: transform;
+  left: 0;
+  top: 0;
+}
+
+/* --- Light Theme Overrides --- */
+:global(html[data-bs-theme='light']) .sectionTitle {
+  color: #212529;
+}
+
+:global(html[data-bs-theme='light']) .serviceItem {
+  border-bottom-color: #e0e0e0;
+}
+
+:global(html[data-bs-theme='light']) .contentPanel {
+  background: linear-gradient(135deg, #ffffff, #f8f9fa);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+:global(html[data-bs-theme='light']) .animatedBorderContainer::before {
+    background: conic-gradient(transparent, rgba(var(--bs-primary-rgb), 0.4), transparent 25%);
+}
+
+:global(html[data-bs-theme='light']) .animatedBorderContainer {
+  border: 1px solid #dee2e6;
+}
