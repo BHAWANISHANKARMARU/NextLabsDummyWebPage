@@ -63,7 +63,7 @@ export default function ToolsHero() {
             lg={7}
             className={`position-relative ${styles.fadeIn} ${isVisible ? styles.visible : ""}`}>
             <h1 className={styles.heroTitle}>
-              <span className={`text-gradient  ${isTitleVisible ? styles.burstIn : ''}`}>Unlock Your App's</span>
+              <span className={`text-gradient  ${isTitleVisible ? styles.burstIn : ''}`}>  Unlock Your App&apos;s</span>
               <br />
               <span className={`${isSubtitleVisible ? styles.wipeIn : ''}`}>Potential</span>
             </h1>
