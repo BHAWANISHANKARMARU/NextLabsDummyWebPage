@@ -1,0 +1,109 @@
+.officesSection {
+  padding: 4rem 0;
+  background-color: #f8f9fa;
+}
+
+.officesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.officeCard {
+  padding: 2.5rem;
+  text-align: center;
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.officeCard:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
+}
+
+.officeCard::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  left: -60px;
+  width: 120px;
+  height: 120px;
+  background: rgba(0, 123, 255, 0.07);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.cardContent {
+  position: relative;
+  z-index: 2;
+}
+
+.officeCard h3 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.officeCard p {
+  color: #6c757d;
+}
+
+.headOffice {
+  background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
+  box-shadow: 0 8px 25px rgba(0, 123, 255, 0.15);
+}
+
+.headOfficeLabel {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background-color: #007bff;
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  z-index: 3;
+}
+
+/* Dark Theme */
+.dark.officesSection {
+  background-color: #00254d46;
+}
+
+.dark .officeCard {
+  background-color: #1e1e1e;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  color: #ffffff;
+}
+
+.dark .officeCard:hover {
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.dark .officeCard::before {
+  background: rgba(0, 123, 255, 0.1);
+}
+
+.dark .officeCard p {
+  color: #adb5bd;
+}
+
+.dark .headOffice {
+  background: linear-gradient(135deg, #1e1e1e 0%, #2c3e50 100%);
+  box-shadow: 0 8px 25px rgba(0, 123, 255, 0.2);
+}
+
+@media (max-width: 768px) {
+  .officesSection {
+    padding: 2rem 1rem; /* Reduced padding for mobile */
+  }
+
+  .officeCard {
+    padding: 1.5rem; /* Adjust card padding */
+  }
+}

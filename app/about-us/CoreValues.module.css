@@ -1,0 +1,102 @@
+.valuesSection {
+  padding: 5rem 0;
+  background-color: #f8f9fa;
+}
+
+.valuesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.valueCard {
+  padding: 2.5rem;
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.valueCard:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.iconWrapper {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 1.5rem auto;
+  background-color: #e7f1ff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iconWrapper svg {
+  width: 30px;
+  height: 30px;
+  color: #3b82f6;
+}
+
+.valueTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #1f2937;
+}
+
+.valueDescription {
+  font-size: 1rem;
+  color: #6b7280;
+  line-height: 1.7;
+}
+
+/* Dark Theme */
+.dark.valuesSection {
+  background-color: #121212;
+}
+
+.dark .valueCard {
+  background-color: #1e1e1e;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.dark .valueCard:hover {
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+}
+
+.dark .iconWrapper {
+  background-color: rgba(59, 130, 246, 0.1);
+}
+
+.dark .iconWrapper svg {
+  color: #60a5fa;
+}
+
+.dark .valueTitle {
+  color: #f9fafb;
+}
+
+.dark .valueDescription {
+  color: #9ca3af;
+}
+
+@media (max-width: 768px) {
+  .valuesSection {
+    padding: 2rem 1rem; /* Reduced padding for mobile */
+  }
+
+  .valueCard {
+    padding: 1.5rem; /* Adjust card padding */
+  }
+
+  .valueTitle {
+    font-size: 1.3rem; /* Smaller font size */
+  }
+
+  .valueDescription {
+    font-size: 0.9rem; /* Smaller font size */
+  }
+}

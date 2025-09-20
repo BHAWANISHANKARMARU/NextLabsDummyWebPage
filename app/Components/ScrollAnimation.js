@@ -7,11 +7,11 @@ const ScrollAnimation = ({ children }) => {
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ amount: 0.1 }}
-      transition={{ duration: 0.8, ease: 'easeOut' }}
+      viewport={{ amount: 0.2 }}
+      transition={{ type: "spring", stiffness: 100, damping: 20 }}
       variants={{
-        hidden: { opacity: 0, y: 50 },
-        visible: { opacity: 1, y: 0 },
+        hidden: { opacity: 0, y: 50, scale: 0.9 },
+        visible: { opacity: 1, y: 0, scale: 1 },
       }}
     >
       {children}

@@ -1,0 +1,118 @@
+.ourTeamContainer {
+  padding: 5rem 2rem;
+  text-align: center;
+  background-color: #ffffff;
+}
+
+.heading {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #1f2937;
+}
+
+.subheading {
+  font-size: 1.15rem;
+  color: #6b7280;
+  margin-bottom: 4rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.teamGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.teamMemberCard {
+  background-color: transparent;
+  padding: 2rem 1rem;
+  transition: transform 0.3s ease;
+}
+
+.teamMemberCard:hover {
+  transform: translateY(-10px);
+}
+
+.avatar,
+.memberImage {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin: 0 auto 1.5rem auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: white;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  object-fit: cover; /* Ensure images cover the area */
+}
+
+.memberName {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #1f2937;
+}
+
+.memberPosition {
+  font-size: 1rem;
+  color: #8b5cf6;
+  font-weight: 500;
+}
+
+/* Dark Theme Overrides */
+:global(html[data-bs-theme='dark']) .ourTeamContainer {
+  background-color: #121212;
+}
+
+:global(html[data-bs-theme='dark']) .heading,
+:global(html[data-bs-theme='dark']) .memberName {
+  color: #f9fafb;
+}
+
+:global(html[data-bs-theme='dark']) .subheading {
+  color: #9ca3af;
+}
+
+:global(html[data-bs-theme='dark']) .teamMemberCard {
+  background-color: #1e1e1e; /* Darker background for the card */
+}
+:global(html[data-bs-theme='dark']) .memberPosition {
+  color: #9ca3af;
+}
+
+:global(html[data-bs-theme='dark']) .avatar,
+:global(html[data-bs-theme='dark']) .memberImage {
+  box-shadow: 0 10px 25px rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 768px) {
+  .ourTeamContainer {
+    padding: 2rem 1rem; /* Reduced padding for mobile */
+  }
+
+  .teamMemberCard {
+    padding: 1.5rem 0.5rem; /* Adjust card padding */
+  }
+
+  .avatar,
+  .memberImage {
+    width: 100px; /* Smaller size for mobile */
+    height: 100px;
+  }
+
+  .memberName {
+    font-size: 1.2rem; /* Smaller font size */
+  }
+
+  .memberPosition {
+    font-size: 0.9rem; /* Smaller font size */
+  }
+}

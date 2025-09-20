@@ -37,21 +37,11 @@
 
 /* --- Component Styles using CSS Variables --- */
 .brand {
-  font-size: 1.7rem;
-  font-weight: 600;
   color: var(--brand-color);
   transition: color 0.2s ease-in-out;
 }
 
-.brand:hover {
-  color: var(--brand-hover-color);
-}
 
-.navLinksContainer {
-  flex-grow: 1;
-  display: flex;
-  justify-content: center;
-}
 
 .navLink {
   color: var(--nav-link-color);
@@ -84,7 +74,7 @@
 
 .searchButton {
   background-color: var(--nav-link-accent-color); /* Use a theme-aware color */
-  color: var(--brand-color); /* Use a theme-aware color */
+  color: #fff; /* Use a theme-aware color */
   font-weight: 500;
   border: none;
   border-radius: 8px;
@@ -108,4 +98,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.dropdownContainer {
+  position: relative;
+}
+
+.dropdownContainer:hover .dropdownMenu {
+  display: flex; /* Use flex to enable flexbox properties in the dropdown */
+  visibility: visible;
+  pointer-events: auto; /* Interactive on hover */
+  clip-path: inset(0 0 0 0);
 }

@@ -41,17 +41,16 @@ export default function Hero() {
   }, []);
 
   return (
-    <section id="home" className={styles.heroSection}>
+    <section id="home" className="min-vh-100 d-flex align-items-center position-relative overflow-hidden">
       <Container className={styles.heroContainer}>
         <Row className="align-items-center gy-5">
           <Col
             lg={6}
-            className={`${styles.heroContent} ${styles.fadeIn} ${isVisible ? styles.visible : ""}`}
-          >
+            className={`mx-auto position-relative ${styles.fadeIn} ${isVisible ? styles.visible : ""}`}>
             <h1 className={styles.heroTitle}>
               <span className={`text-gradient ${isTitleVisible ? styles.burstIn : ''}`}>#1 App Store</span>
               <br />
-              <span className={`${isSubtitleVisible ? styles.wipeIn : ''}`}>Optimization Company</span>
+              <span className={`${isSubtitleVisible ? styles.wipeIn : ''}`}>Optimization </span>
             </h1>
             <h2 className={styles.heroRotatingLine}>
               We drive{" "}

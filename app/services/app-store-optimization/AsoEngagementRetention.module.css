@@ -1,0 +1,412 @@
+.engagementSection {
+  padding: 5rem 0;
+  background-color: #ffffff;
+}
+
+.heading {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #1f2937;
+}
+
+.subheading {
+  text-align: center;
+  font-size: 1.1rem;
+  color: #6b7280;
+  margin-bottom: 3rem;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.carouselContainer {
+  margin-top: 2rem;
+}
+
+.carouselItem {
+  padding: 2rem;
+  background-color: #f8f9fa;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.contentGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr; /* Chart/Image on left, text on right */
+  gap: 3rem;
+  align-items: center;
+}
+
+.chartColumn,
+.imageColumn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative; /* For tooltip positioning */
+}
+
+.textColumn {
+  padding-left: 2rem;
+}
+
+.slideTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #1f2937;
+}
+
+.slideSubtitle {
+  font-size: 1.1rem;
+  color: #6b7280;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.engagementList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.engagementListItem {
+  font-size: 1.1rem;
+  color: #4b5563;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.engagementListItem::before {
+  content: '\2022'; /* Bullet point */
+  color: #3b82f6;
+  font-weight: bold;
+  display: inline-block;
+  width: 1em;
+  margin-left: -1.5em;
+  position: absolute;
+  left: 0;
+}
+
+.carouselImage {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.imagePlaceholder {
+  width: 100%;
+  height: 300px;
+  background-color: #e9ecef;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  font-size: 1.2rem;
+}
+
+/* Pie Chart Styles (copied from AsoAcquisitionFunnel.module.css) */
+.chartContainer {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pieChart {
+  width: 100%;
+  height: 100%;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  border-radius: 50%;
+}
+
+.pieSlice {
+  transition: transform 0.2s ease-out;
+  cursor: pointer;
+}
+
+.pieSlice:hover {
+  transform: scale(1.03);
+}
+
+.tooltip {
+  position: absolute;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  pointer-events: none;
+  z-index: 10;
+  transform: translateY(-120%); /* Position above the chart */
+  white-space: nowrap;
+}
+
+.detailedView {
+  position: absolute;
+  background-color: #f8f9fa;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  z-index: 11;
+  max-width: 600px;
+  width: 90%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.detailedViewTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #1f2937;
+}
+
+.detailedViewOverview {
+  font-size: 1rem;
+  color: #6b7280;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.detailedMetricsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.metricItem {
+  background-color: #e9ecef;
+  padding: 0.75rem 1.2rem;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 120px;
+}
+
+.metricLabel {
+  font-size: 0.85rem;
+  color: #4b5563;
+  margin-bottom: 0.25rem;
+}
+
+.metricValue {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #3b82f6;
+}
+
+.breakdownTitle {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: #1f2937;
+}
+
+.breakdownList {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.breakdownList li {
+  font-size: 0.95rem;
+  color: #4b5563;
+  margin-bottom: 0;
+  padding: 0.5rem 1rem;
+  background-color: #e9ecef;
+  border-radius: 5px;
+}
+
+.closeDetailedViewButton {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 1rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .contentGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .chartColumn,
+  .imageColumn {
+    order: -1; /* Chart/Image on top for mobile */
+    margin-bottom: 2rem;
+  }
+
+  .textColumn {
+    padding-left: 0;
+  }
+}
+
+/* Dark Theme Overrides */
+:global(html[data-bs-theme='dark']) .engagementSection {
+  background-color: #121212;
+}
+
+:global(html[data-bs-theme='dark']) .heading {
+  color: #f9fafb;
+}
+
+:global(html[data-bs-theme='dark']) .subheading,
+:global(html[data-bs-theme='dark']) .engagementListItem {
+  color: #9ca3af;
+}
+
+:global(html[data-bs-theme='dark']) .engagementListItem::before {
+  color: #60a5fa;
+}
+
+:global(html[data-bs-theme='dark']) .carouselItem {
+  background-color: #1e1e1e;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+:global(html[data-bs-theme='dark']) .slideTitle {
+  color: #f9fafb;
+}
+
+:global(html[data-bs-theme='dark']) .slideSubtitle {
+  color: #9ca3af;
+}
+
+:global(html[data-bs-theme='dark']) .carouselImage {
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Dark Theme for Pie Chart (copied from AsoAcquisitionFunnel.module.css) */
+:global(html[data-bs-theme='dark']) .pieChart {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+:global(html[data-bs-theme='dark']) .tooltip {
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #1f2937;
+}
+
+:global(html[data-bs-theme='dark']) .detailedView {
+  background-color: #1e1e1e;
+  border-color: #333;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+:global(html[data-bs-theme='dark']) .detailedViewTitle {
+  color: #f9fafb;
+}
+
+:global(html[data-bs-theme='dark']) .detailedViewOverview,
+:global(html[data-bs-theme='dark']) .detailedView p,
+:global(html[data-bs-theme='dark']) .detailedView li {
+  color: #9ca3af;
+}
+
+:global(html[data-bs-theme='dark']) .detailedMetricsGrid .metricItem {
+  background-color: #2c2c2c;
+}
+
+:global(html[data-bs-theme='dark']) .detailedMetricsGrid .metricLabel {
+  color: #9ca3af;
+}
+
+:global(html[data-bs-theme='dark']) .detailedMetricsGrid .metricValue {
+  color: #60a5fa;
+}
+
+:global(html[data-bs-theme='dark']) .breakdownTitle {
+  color: #f9fafb;
+}
+
+:global(html[data-bs-theme='dark']) .breakdownList li {
+  background-color: #2c2c2c;
+  color: #9ca3af;
+}
+
+:global(html[data-bs-theme='dark']) .closeDetailedViewButton {
+  background-color: #3b82f6;
+}
+
+@media (max-width: 768px) {
+  .engagementSection {
+    padding: 2rem 1rem; /* Reduced padding for mobile */
+  }
+
+  .heading {
+    font-size: 2rem; /* Smaller font size */
+  }
+
+  .subheading {
+    font-size: 1rem; /* Smaller font size */
+  }
+
+  .carouselItem {
+    padding: 1.5rem; /* Adjust carousel item padding */
+  }
+
+  .slideTitle {
+    font-size: 1.5rem; /* Smaller font size */
+  }
+
+  .slideSubtitle {
+    font-size: 1rem; /* Smaller font size */
+  }
+
+  .engagementListItem {
+    font-size: 1rem; /* Smaller font size */
+  }
+
+  .chartColumn,
+  .imageColumn {
+    margin-bottom: 1.5rem; /* Adjust margin */
+  }
+
+  .chartContainer {
+    height: 300px; /* Adjust chart height for mobile */
+    max-width: 300px;
+  }
+
+  .detailedView {
+    max-width: 95%; /* More width for mobile */
+    padding: 1rem;
+  }
+
+  .detailedViewTitle {
+    font-size: 1.2rem;
+  }
+
+  .detailedViewOverview,
+  .detailedMetricsGrid .metricLabel,
+  .detailedMetricsGrid .metricValue,
+  .breakdownTitle,
+  .breakdownList li {
+    font-size: 0.9rem;
+  }
+
+  .metricItem {
+    padding: 0.5rem 0.8rem;
+    min-width: unset; /* Remove min-width for better wrapping */
+  }
+}

@@ -1,0 +1,120 @@
+.blogPostsContainer {
+  padding: 6rem 0;
+  background-color: #ffffff;
+}
+
+.blogCard {
+  background-color: #ffffff;
+  border-radius: 15px;
+  padding: 2.5rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.blogCard:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.blogTitle {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #1f2937;
+  line-height: 1.4;
+}
+
+.blogDescription {
+  font-size: 1rem;
+  color: #6b7280;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+}
+
+.blogDate {
+  font-size: 0.9rem;
+  color: #9ca3af;
+  margin-bottom: 1.5rem;
+}
+
+.readMoreButton {
+  display: inline-block;
+  background-color: #007bff;
+  color: #fff;
+  padding: 0.75rem 1.5rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  align-self: flex-start;
+}
+
+.readMoreButton:hover {
+  background-color: #0056b3;
+  transform: translateY(-3px);
+}
+
+/* Dark Theme Overrides */
+:global(html[data-bs-theme='dark']) .blogPostsContainer {
+  background-color: #121212;
+}
+
+:global(html[data-bs-theme='dark']) .blogCard {
+  background-color: #1e1e1e;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+:global(html[data-bs-theme='dark']) .blogCard:hover {
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+}
+
+:global(html[data-bs-theme='dark']) .blogTitle {
+  color: #f9fafb;
+}
+
+:global(html[data-bs-theme='dark']) .blogDescription {
+  color: #9ca3af;
+}
+
+:global(html[data-bs-theme='dark']) .blogDate {
+  color: #6b7280;
+}
+
+:global(html[data-bs-theme='dark']) .readMoreButton {
+  background-color: #3b82f6;
+}
+
+:global(html[data-bs-theme='dark']) .readMoreButton:hover {
+  background-color: #2563eb;
+}
+
+@media (max-width: 768px) {
+  .blogPostsContainer {
+    padding: 3rem 1rem; /* Reduced padding for mobile */
+  }
+
+  .blogCard {
+    padding: 1.5rem; /* Adjust card padding */
+  }
+
+  .blogTitle {
+    font-size: 1.4rem; /* Smaller font size */
+  }
+
+  .blogDescription {
+    font-size: 0.9rem; /* Smaller font size */
+  }
+
+  .blogDate {
+    font-size: 0.8rem; /* Smaller font size */
+  }
+
+  .readMoreButton {
+    padding: 0.6rem 1.2rem; /* Smaller padding */
+    font-size: 0.9rem; /* Smaller font size */
+  }
+}

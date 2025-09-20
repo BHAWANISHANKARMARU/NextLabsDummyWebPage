@@ -71,27 +71,19 @@ export default function OurServicesSection() {
     }
   }, [selectedService]);
 
-  const handleServiceClick = (service, index) => {
+  const handleServiceClick = (service) => {
     setSelectedService(service);
-    const selectedItem = itemRefs.current[index];
-    if (selectedItem && listContainerRef.current) {
-      const containerRect = listContainerRef.current.getBoundingClientRect();
-      const itemRect = selectedItem.getBoundingClientRect();
-      const left = itemRect.left - containerRect.left + itemRect.width / 2 - 5;
-      const top = itemRect.bottom - containerRect.top - 5;
-      setTrackerStyle({ transform: `translate(${left}px, ${top}px)` });
-    }
   };
 
   return (
-    <div className={styles.sectionContainer}>
+    <div className="py-5">
       <div className="container">
-        <h2 className={styles.sectionTitle}>Our Services</h2>
+        <h2 className="fs-1 fw-bolder text-center mb-5">Our Services</h2>
         <div className="row g-5 justify-content-center">
 
           {/* Left Side – Service List */}
           <div className="col-lg-5">
-            <div className={styles.serviceListContainer} ref={listContainerRef}>
+            <div ref={listContainerRef} className={`${styles.serviceListContainer} position-relative`}>
             <div className={styles.clickTracker} style={trackerStyle} />
               {marketingServices.map((service, index) => {
                 const IconComponent = service.icon;
@@ -100,8 +92,8 @@ export default function OurServicesSection() {
                   <motion.div
                     key={service.title}
                     ref={el => itemRefs.current[index] = el}
-                    className={styles.serviceItem}
-                    onClick={() => handleServiceClick(service, index)}
+                    className={`${styles.serviceItem} p-4 position-relative rounded-3 border-bottom`}
+                    onClick={() => handleServiceClick(service)}
                     whileHover={{ x: 5 }}
                     transition={{ type: 'spring', stiffness: 300 }}
                   >

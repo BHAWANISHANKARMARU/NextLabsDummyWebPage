@@ -1,0 +1,125 @@
+.ourValuesContainer {
+  padding: 4rem 2rem;
+  text-align: center;
+  background-color: #f0f2f5;
+}
+
+.heading {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 3rem;
+  color: #333;
+}
+
+.valuesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.valueCard {
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 2rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.valueCard:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.icon {
+  font-size: 3rem;
+  color: #28a745;
+  margin-bottom: 1rem;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: #333;
+}
+
+.description {
+  font-size: 1rem;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* Light Theme Overrides */
+:global(html[data-bs-theme='light']) .ourValuesContainer {
+  background-color: #e9ecef;
+}
+
+:global(html[data-bs-theme='light']) .heading,
+:global(html[data-bs-theme='light']) .title,
+:global(html[data-bs-theme='light']) .description {
+  color: #333;
+}
+
+:global(html[data-bs-theme='light']) .valueCard {
+  background-color: #ffffff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+:global(html[data-bs-theme='light']) .valueCard:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Dark Theme Overrides */
+:global(html[data-bs-theme='dark']) .ourValuesContainer {
+  background-color: #121212;
+}
+
+:global(html[data-bs-theme='dark']) .heading,
+:global(html[data-bs-theme='dark']) .title {
+  color: #f9fafb;
+}
+
+:global(html[data-bs-theme='dark']) .description {
+  color: #9ca3af;
+}
+
+:global(html[data-bs-theme='dark']) .valueCard {
+  background-color: #1e1e1e;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+:global(html[data-bs-theme='dark']) .valueCard:hover {
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+}
+
+:global(html[data-bs-theme='dark']) .icon {
+  color: #60a5fa; /* Adjust icon color for dark theme */
+}
+
+@media (max-width: 768px) {
+  .ourValuesContainer {
+    padding: 2rem 1rem; /* Reduced padding for mobile */
+  }
+
+  .heading {
+    font-size: 2.2rem; /* Smaller font size */
+  }
+
+  .valueCard {
+    padding: 1.5rem; /* Adjust card padding */
+  }
+
+  .icon {
+    font-size: 2.5rem; /* Smaller icon size */
+  }
+
+  .title {
+    font-size: 1.3rem; /* Smaller font size */
+  }
+
+  .description {
+    font-size: 0.9rem; /* Smaller font size */
+  }
+}

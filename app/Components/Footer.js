@@ -1,113 +1,72 @@
 'use client';
 import Link from 'next/link';
-import { FaTwitter, FaLinkedin, FaGithub, FaYoutube } from 'react-icons/fa';
+import { FaTwitter, FaLinkedin, FaGithub, FaYoutube, FaStar } from 'react-icons/fa';
+import GooglePartnerBadge from './GooglePartnerBadge';
+import { useTheme } from '@/app/context/ThemeContext';
 import { motion } from 'framer-motion';
-import { useTheme } from "@/app/context/ThemeContext";
 import styles from "./Footer.module.css";
-
-// Floating Element Component
-const FloatingElement = ({ style, size = 40, opacity = 0.05 }) => {
-  const elementStyle = {
-    position: 'absolute',
-    width: `${size}px`,
-    height: `${size}px`,
-    background: 'linear-gradient(135deg, #8b5cf6, #6366f1)',
-    borderRadius: '50%',
-    opacity: opacity,
-    ...style,
-  };
-  return <div style={elementStyle}></div>;
-};
-
+import nextBlackIcon from '@/public/nextLabsBlackLogo.webp'
+import nextWhiteIcon from '@/public/nextLabsWhiteLogo.png'
+import Image from 'next/image';
 export default function Footer() {
   const { theme } = useTheme();
-
-  const linkVariants = {
-    hover: {
-      color: "#8b5cf6", // Purple color from gradient
-    }
-  };
-
-  const MotionLink = motion(Link);
-
   return (
-    <footer 
-      className={`${styles.footerContainer} py-5 position-relative overflow-hidden ${theme === 'light' ? 'text-dark' : 'text-light'}`}
-    >
-      <style jsx global>{`
-        @keyframes float {
-          0% { transform: translateY(0px); }
-          50% { transform: translateY(-20px); }
-          100% { transform: translateY(0px); }
-        }
-      `}</style>
-
-      {/* Floating Elements */}
-      <FloatingElement style={{ top: '10%', left: '5%', animation: 'float 6s ease-in-out infinite' }} size={50} opacity={0.07} />
-      <FloatingElement style={{ top: '60%', left: '50%', animation: 'float 8s ease-in-out infinite' }} size={40} opacity={0.05} />
-      <FloatingElement style={{ top: '20%', right: '5%', animation: 'float 10s ease-in-out infinite' }} size={60} opacity={0.08} />
-      <FloatingElement style={{ bottom: '15%', left: '20%', animation: 'float 7s ease-in-out infinite' }} size={45} opacity={0.06} />
-      <FloatingElement style={{ bottom: '5%', right: '15%', animation: 'float 9s ease-in-out infinite' }} size={55} opacity={0.09} />
-
+    <footer className={`${styles.footerContainer} py-5 mt-5`}>
       <div className="container">
-        <div className="row">
-          {/* Left Section: About */}
-          <div className="col-lg-4 text-center text-lg-start mb-4 mb-lg-0">
-            <h3 className="fw-bold text-uppercase mb-3">NextLabs.io</h3>
-            <p className={theme === 'light' ? 'text-muted' : 'text-light'}>
-              Data-driven solutions to skyrocket your app&apos; success.
+        <div className="row gy-4">
+          {/* Left Column: About, Social */}
+          <div className="col-lg-4 col-md-6">
+            {theme === 'dark' ? (
+              <Image src={nextWhiteIcon} alt="NextLabs.io" width={100} height={30} className="mb-3" />
+            ) : (
+              <Image src={nextBlackIcon} alt="NextLabs.io" width={100} height={30} className="mb-3" />
+            )}
+            <p className={`${styles.aboutText} fs-6 lh-base`}>
+              Data-driven solutions to skyrocket your app&apos;s success.
             </p>
-          </div>
-
-          {/* Center Section: Links */}
-          <div className="col-lg-4 mb-4 mb-lg-0">
-            <div className="row">
-              <div className="col-6 text-center">
-                <h5 className="text-uppercase fw-bold mb-3">Quick Links</h5>
-                <ul className="list-unstyled">
-                  <li className="mb-2">
-                    <MotionLink href="/" className={theme === 'light' ? 'text-dark' : 'text-light'} variants={linkVariants} whileHover="hover">Home</MotionLink>
-                  </li>
-                  <li className="mb-2">
-                    <MotionLink href="/about" className={theme === 'light' ? 'text-dark' : 'text-light'} variants={linkVariants} whileHover="hover">About Us</MotionLink>
-                  </li>
-                  <li className="mb-2">
-                    <MotionLink href="/services" className={theme === 'light' ? 'text-dark' : 'text-light'} variants={linkVariants} whileHover="hover">Services</MotionLink>
-                  </li>
-                  <li>
-                    <MotionLink href="/contact" className={theme === 'light' ? 'text-dark' : 'text-light'} variants={linkVariants} whileHover="hover">Contact</MotionLink>
-                  </li>
-                </ul>
-              </div>
-              <div className="col-6 text-center">
-                <h5 className="text-uppercase fw-bold mb-3">Legal</h5>
-                <ul className="list-unstyled">
-                  <li className="mb-2">
-                    <MotionLink href="/privacy" className={theme === 'light' ? 'text-dark' : 'text-light'} variants={linkVariants} whileHover="hover">Privacy</MotionLink>
-                  </li>
-                  <li>
-                    <MotionLink href="/terms" className={theme === 'light' ? 'text-dark' : 'text-light'} variants={linkVariants} whileHover="hover">Terms</MotionLink>
-                  </li>
-                </ul>
-              </div>
+            <div className="d-flex gap-4 mt-4 mb-4 fs-4">
+              <motion.a href="#" whileHover={{ scale: 1.2 }} className={styles.socialLink}><FaTwitter /></motion.a>
+              <motion.a href="#" whileHover={{ scale: 1.2 }} className={styles.socialLink}><FaLinkedin /></motion.a>
+              <motion.a href="#" whileHover={{ scale: 1.2 }} className={styles.socialLink}><FaGithub /></motion.a>
+              <motion.a href="#" whileHover={{ scale: 1.2 }} className={styles.socialLink}><FaYoutube /></motion.a>
+            </div>
+            <div className={styles.rating}>
+              <span className={styles.stars}><FaStar /><FaStar /><FaStar /><FaStar /><FaStar /></span>
+              <span className={styles.ratingText}>Rating: 4.8 &middot; 214 reviews</span>
             </div>
           </div>
 
-          {/* Right Section: Social Media */}
-          <div className="col-lg-4 text-center text-lg-end">
-            <h5 className="text-uppercase fw-bold mb-3">Follow Us</h5>
-            <div className="d-flex justify-content-center justify-content-lg-end">
-              <motion.a href="#" className={`me-3 fs-4 ${theme === 'light' ? 'text-dark' : 'text-light'}`} variants={linkVariants} whileHover="hover"><FaTwitter /></motion.a>
-              <motion.a href="#" className={`me-3 fs-4 ${theme === 'light' ? 'text-dark' : 'text-light'}`} variants={linkVariants} whileHover="hover"><FaLinkedin /></motion.a>
-              <motion.a href="#" className={`me-3 fs-4 ${theme === 'light' ? 'text-dark' : 'text-light'}`} variants={linkVariants} whileHover="hover"><FaGithub /></motion.a>
-              <motion.a href="#" className={`fs-4 ${theme === 'light' ? 'text-dark' : 'text-light'}`} variants={linkVariants} whileHover="hover"><FaYoutube /></motion.a>
-            </div>
+          {/* Center-Left Column: Quick Links */}
+          <div className="col-lg-2 col-md-6">
+            <h5 className="fs-5 fw-bold text-white mb-4">Quick Links</h5>
+            <ul className="list-unstyled p-0 m-0 d-flex flex-column gap-3">
+              <li><Link href="/" className={styles.link}>Home</Link></li>
+              <li><Link href="/about" className={styles.link}>About Us</Link></li>
+              <li><Link href="/contact" className={styles.link}>Contact</Link></li>
+              <li><Link href="/careers" className={styles.link}>Careers</Link></li>
+            </ul>
+          </div>
+
+          {/* Center-Right Column: Tools */}
+          <div className="col-lg-3 col-md-6">
+            <h5 className="fs-5 fw-bold text-white mb-4">Tools</h5>
+            <ul className="list-unstyled p-0 m-0 d-flex flex-column gap-3">
+              <li><Link href="/tools" className={styles.link}>Tools</Link></li>
+              <li><Link href="/services" className={styles.link}>Services</Link></li>
+              <li><Link href="/privacy" className={styles.link}>Privacy Policy</Link></li>
+              <li><Link href="/terms" className={styles.link}>Terms & Conditions</Link></li>
+            </ul>
+          </div>
+
+          {/* Right Column: Partner */}
+          <div className="col-lg-3 col-md-6">
+            <h5 className="fs-5 fw-bold text-white mb-4">Our Partner</h5>
+            <GooglePartnerBadge />
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className={`border-top ${theme === 'light' ? 'border-dark' : 'border-secondary'} pt-4 mt-5 text-center`}>
-          <p className={theme === 'light' ? 'text-muted' : 'text-light'}>&copy; {new Date().getFullYear()} NextLabs.io. All Rights Reserved.</p>
+        <div className="border-top pt-4 mt-5 text-center">
+          <p>&copy; {new Date().getFullYear()} NextLabs.io. All Rights Reserved.</p>
         </div>
       </div>
     </footer>

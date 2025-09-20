@@ -4,8 +4,8 @@ import ClientBox from "./Components/ClientBox";
 import Services from "./Components/Services";
 import MetricsSection from "./Components/MetricsSection";
 import OurServicesSection from "./Components/OurServicesSection";
-import CallToAction from "@/app/Components/CallToAction";
 import ScrollAnimation from "./Components/ScrollAnimation";
+import CallToAction from "./Components/CallToAction";
 
 export default function Home() {
   return (
@@ -19,13 +19,13 @@ export default function Home() {
         <Services />
       </ScrollAnimation>
       <ScrollAnimation>
-        <MetricsSection/>
+        <MetricsSection />
       </ScrollAnimation>
       <ScrollAnimation>
-        <OurServicesSection/>
+        <OurServicesSection />
       </ScrollAnimation>
       <ScrollAnimation>
-        <CallToAction/>
+        <CallToAction />
       </ScrollAnimation>
     </main>
   );

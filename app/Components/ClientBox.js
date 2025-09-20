@@ -48,19 +48,20 @@ const extendedClients = [...clients, ...clients];
 
 export default function ClientBox() {
   return (
-    <div className={styles.clientBoxContainer}>
-      <h2 className={styles.title}>Trusted by the world&apos;s best companies</h2>
+    <div className="py-5 text-center position-relative overflow-hidden">
+      <h2 className={`${styles.title} fs-1 fw-bold mb-5 position-relative`}>Trusted by the world&apos;s best companies</h2>
 
-      <div className={styles.scroller}>
-        <div className={styles.scrollerInner}>
+      <div className={`${styles.scroller} mw-100 mx-auto overflow-hidden position-relative`}>
+        <div className={`${styles.scrollerInner} d-flex gap-4`}>
           {extendedClients.map((client, index) => (
-            <div className={styles.logoContainer} key={index}>
+            <div className={`${styles.logoContainer} d-flex align-items-center justify-content-center rounded-3`} key={index}>
               <Image
                 src={client.logo}
                 alt={client.name}
                 width={150}
                 height={150}
-                className={styles.logo}
+                className={`${styles.logo} mh-150 mw-100`}
+
               />              
             </div>
           ))}

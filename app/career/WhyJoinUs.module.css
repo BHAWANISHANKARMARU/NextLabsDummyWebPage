@@ -1,0 +1,139 @@
+.whyJoinUsContainer {
+  padding: 5rem 0;
+  background-color: #ffffff;
+}
+
+.heading {
+  text-align: center;
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 3rem;
+  color: #1f2937;
+}
+
+.reasonsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.reasonCard {
+  background-color: #ffffff;
+  border-radius: 15px;
+  padding: 2.5rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reasonCard:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.iconWrapper {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 1.5rem auto;
+  background-color: #e0e7ff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iconWrapper svg {
+  width: 30px;
+  height: 30px;
+  color: #3b82f6;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: #1f2937;
+}
+
+.description {
+  font-size: 1rem;
+  color: #6b7280;
+  line-height: 1.7;
+}
+
+/* Animation classes */
+.initialHidden {
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+.animateIn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Dark Theme Overrides */
+:global(html[data-bs-theme='dark']) .whyJoinUsContainer {
+  background-color: #121212;
+}
+
+:global(html[data-bs-theme='dark']) .heading,
+:global(html[data-bs-theme='dark']) .title {
+  color: #f9fafb;
+}
+
+:global(html[data-bs-theme='dark']) .description {
+  color: #9ca3af;
+}
+
+:global(html[data-bs-theme='dark']) .reasonCard {
+  background-color: #1e1e1e;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+:global(html[data-bs-theme='dark']) .reasonCard:hover {
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+}
+
+:global(html[data-bs-theme='dark']) .iconWrapper {
+  background-color: rgba(59, 130, 246, 0.1);
+}
+
+:global(html[data-bs-theme='dark']) .iconWrapper svg {
+  color: #60a5fa;
+}
+
+@media (max-width: 768px) {
+  .whyJoinUsContainer {
+    padding: 2rem 1rem; /* Reduced padding for mobile */
+  }
+
+  .heading {
+    font-size: 2.2rem; /* Smaller font size */
+  }
+
+  .reasonCard {
+    padding: 1.5rem; /* Adjust card padding */
+  }
+
+  .iconWrapper {
+    width: 60px; /* Smaller icon wrapper */
+    height: 60px;
+    margin-bottom: 1rem;
+  }
+
+  .iconWrapper svg {
+    width: 30px; /* Smaller icon */
+    height: 30px;
+  }
+
+  .title {
+    font-size: 1.3rem; /* Smaller font size */
+  }
+
+  .description {
+    font-size: 0.9rem; /* Smaller font size */
+  }
+}

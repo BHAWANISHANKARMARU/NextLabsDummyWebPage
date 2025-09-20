@@ -1,0 +1,226 @@
+.heroSection {
+  padding: 8rem 0;
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%); /* Blue gradient */
+  position: relative;
+  overflow: hidden;
+  color: #f9fafb;
+}
+
+.heroContainer {
+  width: 100%; /* Ensure it takes full width of its parent */
+  margin: 0 auto; /* Center the container itself */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+}
+
+.heroContent {
+  flex: 3;
+  display: flex; /* Make heroContent a flex container */
+  flex-direction: column; /* Stack its children vertically */
+  justify-content: center; /* Vertically center its children */
+  align-items: flex-start; /* Align text to the start (left) */
+}
+
+.heroTitle {
+  font-size: clamp(3.5rem, 7vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.heroSubtitle {
+  font-size: clamp(1.2rem, 2.5vw, 1.4rem);
+  line-height: 1.7;
+  color: #d1d5db;
+  margin-bottom: 3rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease-out 0.2s, transform 0.8s ease-out 0.2s;
+}
+
+.ctaButtons {
+  display: flex;
+  gap: 1.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease-out 0.4s, transform 0.8s ease-out 0.4s;
+}
+
+.ctaButton {
+  background-color: #ffffff;
+  color: #007bff !important;
+  border: none;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+  text-decoration: none;
+}
+
+.ctaButton:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0, 123, 255, 0.4);
+}
+
+.secondaryButton {
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  color: #f9fafb !important;
+  text-decoration: none;
+}
+
+.secondaryButton:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.7);
+  transform: translateY(-3px);
+}
+
+.heroVisual {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.heroVisualImg {
+  max-width: 500px;
+  filter: drop-shadow(0 25px 50px rgba(0, 0, 0, 0.2));
+  border-radius: 30px;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.8s ease-out 0.6s, transform 0.8s ease-out 0.6s;
+}
+
+/* Animation classes */
+.fadeInUp {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scaleIn {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .heroContainer {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .heroContent {
+    order: 2;
+    align-items: center; /* Center text on smaller screens */
+  }
+
+  .heroVisual {
+    order: 1;
+    margin-bottom: 3rem;
+  }
+
+  .ctaButtons {
+    justify-content: center;
+  }
+}
+
+/* Dark Theme Overrides */
+:global(html[data-bs-theme='dark']) .heroSection {
+  background: linear-gradient(135deg, #0056b3 0%, #003366 100%);
+}
+
+:global(html[data-bs-theme='dark']) .heroTitle {
+  text-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+:global(html[data-bs-theme='dark']) .heroSubtitle {
+  color: #d1d5db;
+}
+
+:global(html[data-bs-theme='dark']) .ctaButton {
+  background-color: #ffffff;
+  color: #007bff !important;
+}
+
+:global(html[data-bs-theme='dark']) .secondaryButton {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: #f9fafb !important;
+}
+
+:global(html[data-bs-theme='dark']) .secondaryButton:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Light Theme Overrides */
+:global(html[data-bs-theme='light']) .heroSection {
+  background: linear-gradient(135deg, #e0f2f7 0%, #cce7f0 100%);
+  color: #1f2937;
+}
+
+:global(html[data-bs-theme='light']) .heroTitle {
+  text-shadow: none;
+}
+
+:global(html[data-bs-theme='light']) .heroSubtitle {
+  color: #4a5568;
+}
+
+:global(html[data-bs-theme='light']) .ctaButton {
+  background-color: #007bff;
+  color: white !important;
+}
+
+:global(html[data-bs-theme='light']) .secondaryButton {
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  color: #1f2937 !important;
+}
+
+:global(html[data-bs-theme='light']) .secondaryButton:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 768px) {
+  .heroSection {
+    padding: 4rem 1rem; /* Reduced padding for mobile */
+  }
+
+  .heroTitle {
+    font-size: clamp(2.5rem, 6vw, 4rem); /* Smaller font size */
+  }
+
+  .heroSubtitle {
+    font-size: clamp(1rem, 2.5vw, 1.2rem); /* Smaller font size */
+  }
+
+  .ctaButtons {
+    flex-direction: column; /* Stack buttons vertically */
+    gap: 1rem;
+  }
+
+  .ctaButton,
+  .secondaryButton {
+    width: 100%; /* Full width buttons */
+    padding: 0.8rem 1.5rem; /* Adjust padding */
+    font-size: 1rem; /* Adjust font size */
+  }
+}

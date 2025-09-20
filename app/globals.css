@@ -1,4 +1,38 @@
 :root {
+  --background-color: #f5f8fa;
+  --text-color: #33475b;
+  --card-background: #fff;
+  --border-color: #d4dde5;
+  --primary-color: #007a5a;
+  --primary-hover-color: #005f45;
+  --secondary-color: #ff7a59;
+  --secondary-hover-color: #ff633d;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --shadow-color-light: rgba(0, 0, 0, 0.05);
+  --card-gradient-start: #e0e4e5;
+  --card-gradient-end: #f2f6f9;
+  --icon-gradient-start: red;
+  --icon-gradient-end: blue;
+}
+
+[data-bs-theme="dark"] {
+  --background-color: #1a1a1a;
+  --text-color: #f0f0f0;
+  --card-background: #2c2c2c;
+  --border-color: #3a3a3a;
+  --primary-color: #81c784;
+  --primary-hover-color: #66bb6a;
+  --secondary-color: #ffab91;
+  --secondary-hover-color: #ff8a65;
+  --shadow-color: rgba(0, 0, 0, 0.6);
+  --shadow-color-light: rgba(0, 0, 0, 0.3);
+  --card-gradient-start: #3a3a3a;
+  --card-gradient-end: #2c2c2c;
+  --icon-gradient-start: #81c784;
+  --icon-gradient-end: #ffab91;
+}
+
+:root {
   --background: #ffffff;
   --foreground: #171717;
 }

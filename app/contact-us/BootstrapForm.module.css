@@ -1,0 +1,182 @@
+.contactPage {
+  padding: 5rem 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.contactContainer {
+  display: flex;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  background: linear-gradient(170deg, #1a003300, #00000000);
+  box-shadow: #000000 0px 10px 60px;
+  gap: 1rem;
+  padding: 2.5rem;
+  border-radius: 10px;
+}
+
+.infoSide {
+  flex: 2;
+  padding-right: 2rem;
+}
+
+.infoText {
+  color: #436e94;
+  margin-bottom: 2rem;
+}
+
+.infoItem {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.infoIcon {
+  font-size: 1.5rem;
+  color: #007bff;
+  margin-right: 1.5rem;
+  margin-top: 0.25rem;
+}
+
+.infoItem h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.infoItem p {
+  margin-bottom: 0;
+  color: #6c757d;
+}
+
+.infoItem a {
+  color: #6c757d;
+  text-decoration: none;
+}
+
+.infoItem a:hover {
+  color: #007bff;
+}
+
+.formSide {
+  flex: 1.5;
+}
+
+.formGroup {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.formControl {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #ced4da;
+  padding: 0.5rem 0;
+  background-color: transparent;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.formControl:focus,
+.formControl:not(:placeholder-shown) {
+  border-bottom-color: #007bff;
+}
+
+.formLabel {
+  position: absolute;
+  top: 0.5rem;
+  left: 0;
+  color: #6c757d;
+  pointer-events: none;
+  transition: all 0.2s;
+}
+
+.formControl:focus + .formLabel,
+.formControl:not(:placeholder-shown) + .formLabel {
+  top: -1.2rem;
+  font-size: 0.8rem;
+  color: #007bff;
+}
+
+.textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.submitButton {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 0.75rem 2rem;
+  border-radius: 5px;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+.submitButton:hover {
+  background-color: #0056b3;
+}
+
+/* Dark Theme */
+.dark .contactPage {
+  background-color: #121212;
+}
+
+.dark .contactContainer {
+  background-color: #1e1e1e;
+  box-shadow: 0 10px 40px rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.dark .infoText,
+.dark .infoItem p,
+.dark .infoItem a {
+  color: #adb5bd;
+}
+
+.dark .infoItem a:hover {
+  color: #007bff;
+}
+
+.dark .formControl {
+  border-bottom-color: #495057;
+  color: #ffffff;
+}
+
+.dark .formControl:focus,
+.dark .formControl:not(:placeholder-shown) {
+  border-bottom-color: #007bff;
+}
+
+.dark .formLabel {
+  color: #adb5bd;
+}
+
+.dark .formControl:focus + .formLabel,
+.dark .formControl:not(:placeholder-shown) + .formLabel {
+  color: #007bff;
+}
+
+:global(html[data-bs-theme="light"]) .contactContainer {
+  background: #ffffff; /* A solid blue for light mode */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.103); /* Lighter shadow */
+  color: #000000c0;
+}
+
+@media (max-width: 768px) {
+  .contactContainer {
+    flex-direction: column;
+    padding: 1rem;
+  }
+
+  .infoSide {
+    padding-right: 0;
+    padding-bottom: 2rem;
+  }
+
+  .contactPage {
+    padding: 1rem 0;
+  }
+}

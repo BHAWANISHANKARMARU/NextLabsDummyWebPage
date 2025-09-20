@@ -1,0 +1,46 @@
+.userViewSection {
+  padding: 5rem 0;
+  background-color: #f0f2f5;
+}
+
+.heading {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: #1f2937;
+}
+
+.description {
+  font-size: 1.1rem;
+  color: #6b7280;
+  line-height: 1.7;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Dark Theme Overrides */
+:global(html[data-bs-theme='dark']) .userViewSection {
+  background-color: #1a1a1a;
+}
+
+:global(html[data-bs-theme='dark']) .heading {
+  color: #f9fafb;
+}
+
+:global(html[data-bs-theme='dark']) .description {
+  color: #9ca3af;
+}
+
+@media (max-width: 768px) {
+  .userViewSection {
+    padding: 2rem 1rem; /* Reduced padding for mobile */
+  }
+
+  .heading {
+    font-size: 2rem; /* Smaller font size */
+  }
+
+  .description {
+    font-size: 1rem; /* Smaller font size */
+  }
+}

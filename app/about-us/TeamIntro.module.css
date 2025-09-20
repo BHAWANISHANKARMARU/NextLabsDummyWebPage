@@ -1,0 +1,76 @@
+.teamIntroSection {
+  padding: 5rem 0;
+  background-color: #f0f2f5;
+}
+
+.heading {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #1f2937;
+}
+
+.description {
+  font-size: 1.15rem;
+  color: #6b7280;
+  margin-bottom: 2.5rem;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ctaButton {
+  display: inline-block;
+  background-color: #007bff;
+  color: white;
+  padding: 0.8rem 2.5rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.ctaButton:hover {
+  background-color: #0056b3;
+  transform: translateY(-3px);
+}
+
+/* Dark Theme */
+.dark.teamIntroSection {
+  background-color: #1a1a1a;
+}
+
+.dark .heading {
+  color: #f9fafb;
+}
+
+.dark .description {
+  color: #9ca3af;
+}
+
+.dark .ctaButton {
+  background-color: #3b82f6;
+}
+
+.dark .ctaButton:hover {
+  background-color: #2563eb;
+}
+
+@media (max-width: 768px) {
+  .teamIntroSection {
+    padding: 2rem 1rem; /* Reduced padding for mobile */
+  }
+
+  .heading {
+    font-size: 2rem; /* Smaller font size */
+  }
+
+  .description {
+    font-size: 1rem; /* Smaller font size */
+  }
+
+  .ctaButton {
+    padding: 0.6rem 2rem; /* Smaller padding */
+    font-size: 1rem; /* Smaller font size */
+  }
+}

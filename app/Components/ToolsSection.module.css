@@ -1,0 +1,183 @@
+.servicesContainer {
+  padding: 6rem 1.25rem;
+  text-align: center;
+  /* background-color: #050505; */
+  position: relative;
+  overflow: hidden;
+}
+
+.servicesContainer::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  /* background: radial-gradient(circle, rgba(138, 43, 226, 0.1), transparent 70%); */
+  animation: pulse 15s infinite linear;
+}
+
+@keyframes pulse {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.heading {
+  font-size: 3rem;
+  margin-bottom: 70px;
+  color: #fff;
+  position: relative;
+  z-index: 1;
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 50px;
+  max-width: 1300px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 992px) {
+  .cardGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .cardGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  transition: all 0.4s ease;
+  cursor: pointer;
+  padding: 40px;
+  text-align: left;
+  color: #ddd;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(0, 123, 255, 0.3), transparent 70%);
+  transform: scale(0);
+  transition: transform 0.5s ease;
+}
+
+.card:hover::before {
+  transform: scale(3);
+}
+
+.card:hover {
+  border-color: rgba(0, 123, 255, 0.5);
+  transform: translateY(-10px);
+}
+
+.icon {
+  font-size: 3.5rem;
+  margin-bottom: 20px;
+  color: #007bff;
+  transition: all 0.4s ease;
+  position: relative;
+  z-index: 1;
+  animation: float 3s ease-in-out infinite;
+}
+
+.card:hover .icon {
+  color: #fff;
+  transform: scale(1.1);
+}
+
+.title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #fff;
+  position: relative;
+  z-index: 1;
+}
+
+.description {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 25px;
+  position: relative;
+  z-index: 1;
+}
+
+.readMore {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.4s ease;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+}
+
+.card:hover .readMore {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Light Theme Overrides --- */
+
+:global(html[data-bs-theme='light']) .heading {
+  color: #212529;
+}
+
+:global(html[data-bs-theme='light']) .card {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  color: #333;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+:global(html[data-bs-theme='light']) .card:hover {
+  border-color: #007bff;
+  transform: translateY(-10px);
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.1);
+}
+
+:global(html[data-bs-theme='light']) .title {
+  color: #333;
+}
+
+:global(html[data-bs-theme='light']) .card:hover .icon {
+    color: #007bff;
+}
+
+:global(html[data-bs-theme='light']) .readMore {
+    color: #007bff;
+}
+
+:global(html[data-bs-theme='light']) .card:hover .readMore {
+  color: #0056b3;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}

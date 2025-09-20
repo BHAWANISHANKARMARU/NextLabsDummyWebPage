@@ -1,0 +1,200 @@
+.historySection {
+  padding: 5rem 2rem;
+  background-color: #ffffff;
+}
+
+.heading {
+  text-align: center;
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #1f2937;
+}
+
+.subheading {
+  text-align: center;
+  font-size: 1.15rem;
+  color: #6b7280;
+  margin-bottom: 2rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.introText {
+  text-align: center;
+  font-size: 1rem;
+  color: #4b5563;
+  line-height: 1.7;
+  margin-bottom: 5rem;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.timeline {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.timeline::after {
+  content: '';
+  position: absolute;
+  width: 3px;
+  background-color: #e5e7eb;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  margin-left: -1.5px;
+}
+
+.timelineItem {
+  padding: 1rem 0;
+  position: relative;
+  width: 50%;
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/* Initial hidden states */
+.initialHiddenLeft {
+  opacity: 0;
+  transform: translateX(-100px);
+}
+
+.initialHiddenRight {
+  opacity: 0;
+  transform: translateX(100px);
+}
+
+.timelineItem:nth-child(odd) {
+  left: 0;
+  padding-right: 40px;
+}
+
+.timelineItem:nth-child(even) {
+  left: 50%;
+  padding-left: 40px;
+}
+
+.timelineItem::after {
+  content: '';
+  position: absolute;
+  width: 21px;
+  height: 21px;
+  right: -10.5px;
+  background-color: white;
+  border: 4px solid #3b82f6;
+  top: 20px;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.timelineItem:nth-child(even)::after {
+  left: -10.5px;
+}
+
+.timelineContent {
+  padding: 2rem;
+  background-color: #f8f9fa;
+  border-radius: 10px;
+  position: relative;
+  border: 1px solid #e5e7eb;
+}
+
+.year {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #3b82f6;
+  margin-bottom: 0.75rem;
+}
+
+.event {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: #1f2937;
+}
+
+.description {
+  font-size: 1rem;
+  color: #6b7280;
+  line-height: 1.6;
+}
+
+/* Animation classes */
+.animateLeft {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.animateRight {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Dark Theme Overrides */
+:global(html[data-bs-theme='dark']) .historySection {
+  background-color: #121212;
+}
+
+:global(html[data-bs-theme='dark']) .heading,
+:global(html[data-bs-theme='dark']) .event {
+  color: #f9fafb;
+}
+
+:global(html[data-bs-theme='dark']) .subheading,
+:global(html[data-bs-theme='dark']) .description {
+  color: #9ca3af;
+}
+
+:global(html[data-bs-theme='dark']) .introText {
+  color: #9ca3af;
+}
+
+:global(html[data-bs-theme='dark']) .timeline::after {
+  background-color: #333;
+}
+
+:global(html[data-bs-theme='dark']) .timelineItem::after {
+  background-color: #121212;
+}
+
+:global(html[data-bs-theme='dark']) .timelineContent {
+  background-color: #1e1e1e;
+  border-color: #333;
+}
+
+@media (max-width: 768px) {
+  .historySection {
+    padding: 2rem 1rem; /* Reduced padding for mobile */
+  }
+
+  .timeline::after {
+    left: 18px; /* Move timeline line to the left */
+  }
+
+  .timelineItem {
+    width: 100%; /* Full width on mobile */
+    padding-left: 50px; /* Space for the line and dot */
+    padding-right: 0;
+  }
+
+  .timelineItem:nth-child(odd) {
+    left: 0;
+    text-align: left; /* Align text to left */
+    padding-right: 0;
+  }
+
+  .timelineItem:nth-child(even) {
+    left: 0; /* Align to left */
+  }
+
+  .timelineItem::after {
+    left: 8px; /* Adjust dot position */
+  }
+
+  .timelineItem:nth-child(even)::after {
+    left: 8px; /* Adjust dot position */
+  }
+}

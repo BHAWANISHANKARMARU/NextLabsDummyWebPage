@@ -1,0 +1,87 @@
+.mvSection {
+  padding: 5rem 0;
+  background-color: #f8f9fa;
+}
+
+.mvContainer {
+  display: flex;
+  align-items: flex-start;
+  gap: 3rem;
+}
+
+.mvItem {
+  flex: 1;
+  text-align: center;
+}
+
+.iconWrapper {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 2rem auto;
+  background-color: #e7f1ff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon {
+  width: 40px;
+  height: 40px;
+  color: #3b82f6;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #1f2937;
+}
+
+.description {
+  font-size: 1.1rem;
+  color: #6b7280;
+  line-height: 1.7;
+}
+
+.divider {
+  width: 1px;
+  background-color: #dee2e6;
+  align-self: stretch;
+}
+
+/* Dark Theme Overrides */
+:global(html[data-bs-theme='dark']) .mvSection {
+  background-color: #121212;
+}
+
+:global(html[data-bs-theme='dark']) .title {
+  color: #f9fafb;
+}
+
+:global(html[data-bs-theme='dark']) .description {
+  color: #9ca3af;
+}
+
+:global(html[data-bs-theme='dark']) .iconWrapper {
+  background-color: rgba(59, 130, 246, 0.1);
+}
+
+:global(html[data-bs-theme='dark']) .divider {
+  background-color: #333;
+}
+
+@media (max-width: 768px) {
+  .mvSection {
+    padding: 2rem 1rem; /* Reduced padding for mobile */
+  }
+
+  .mvContainer {
+    flex-direction: column; /* Stack items vertically */
+    gap: 2rem; /* Adjust gap */
+  }
+
+  .divider {
+    display: none; /* Hide divider on mobile */
+  }
+}
